@@ -1,0 +1,20 @@
+Model: Circle adder (5p, conservative)
+Author: Evilsushi
+Parameters (unique): 5
+Architecture: 1L decoder, d=7, 2 heads, ReLU MLP 4 hidden, parabolic head
+Tricks: no separator, carry threshold 0, one-ramp wrap on 10 H1 + z, head slope tied to value weight, head 2 / is-input bonus reuse rc
+
+  Progress: 1000/10010 (1000/1000 correct) [2.0s]
+  Progress: 2000/10010 (2000/2000 correct) [3.9s]
+  Progress: 3000/10010 (3000/3000 correct) [6.2s]
+  Progress: 4000/10010 (4000/4000 correct) [8.9s]
+  Progress: 5000/10010 (5000/5000 correct) [10.7s]
+  Progress: 6000/10010 (6000/6000 correct) [12.8s]
+  Progress: 7000/10010 (7000/7000 correct) [15.0s]
+  Progress: 8000/10010 (8000/8000 correct) [17.2s]
+  Progress: 9000/10010 (9000/9000 correct) [19.3s]
+  Progress: 10000/10010 (10000/10000 correct) [21.6s]
+
+Results: 10010/10010 correct (100.00%)
+Time: 21.6s (463 additions/sec)
+Status: QUALIFIED (threshold: 99%)

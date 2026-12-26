@@ -60,3 +60,24 @@ loop is generic.
    - the separator dropped;
    - tied scalars.
 3. A gradient re-fit with an L1 pull toward ties was also tried. It found one of the ties, but did not beat the rewrites.
+
+## Conservative variant: 5 parameters, no coincidence ties ([submission_5p.py](submission_5p.py))
+
+The same model without the two numeric ties. Each value has exactly one meaning:
+
+| value | meaning |
+|---|---|
+| rc = 400 cos(2π/11) ≈ 336.5 | cosine part of the one-column query rotation; also head 2's sharpness and the is-input bonus |
+| rs = 400 sin(2π/11) ≈ 216.3 | sine part of the rotation (exactly one column, 32.7°) |
+| wv = 2 | value weight; also the output parabola's slope |
+| kap = 10 | column scale in the wrap test |
+| th = 94 | wrap threshold |
+
+| check | result |
+|---|---|
+| `verify.py` (seed 2025) | 10,010 / 10,010 (100%) — [verify_output_5p.txt](verify_output_5p.txt) |
+| extra seeds 1, 2, 3 | 30,000 / 30,000 |
+| float32 | 3,000 / 3,000 |
+
+The decision margin is the full 0.5. The 3-parameter version is 0.41. The structural counting choices (embedding,
+head index shapes, fixed position code, ±1) are the same as above.
